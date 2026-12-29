@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "rust-hotspot"
+version = "0.2.0"
+description = "Find the slowest Python function, port it to Rust, verify on recorded calls including held-out ones, toggle per function"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+dependencies = []
+
+[project.scripts]
+rust-hotspot = "rust_hotspot.cli:main"
+rust-hotspot-mcp = "rust_hotspot.mcp_server:serve"
+
+[tool.setuptools.packages.find]
+include = ["rust_hotspot*"]
+
+[tool.pytest.ini_options]
+testpaths = ["test_hotspot.py", "tests"]
